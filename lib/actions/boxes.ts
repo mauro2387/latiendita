@@ -43,14 +43,19 @@ function parseBoxForm(formData: FormData) {
   const purchaseModeRaw = (formData.get('purchase_mode') as string) || 'cart'
   const purchaseMode = purchaseModeRaw === 'whatsapp' ? 'whatsapp' : 'cart'
   const isPreset = formData.get('is_preset') === 'on'
+  const presetPriceRaw = formData.get('preset_price') as string
+  const presetPrice = presetPriceRaw && parseFloat(presetPriceRaw) > 0
+    ? parseFloat(presetPriceRaw)
+    : null
 
   return {
     name,
     slug,
     description,
     item_count: itemCount,
-    discount_type: discountType,
-    discount_value: discountType === 'none' ? 0 : discountValue,
+    discount_type: isPreset ? 'none' : discountType,
+    discount_value: isPreset ? 0 : (discountType === 'none' ? 0 : discountValue),
+    preset_price: isPreset ? presetPrice : null,
     display_order: displayOrder,
     is_active: isActive,
     purchase_mode: purchaseMode,
@@ -193,6 +198,15 @@ export async function deleteBox(id: string) {
 export async function addPresetItem(boxId: string, productId: string, quantity = 1) {
   await assertAdmin()
   const admin = createAdminClient()
+
+  const [{ data: box }, { count: currentCount }] = await Promise.all([
+    admin.from('box_templates').select('item_count').eq('id', boxId).single(),
+    admin.from('box_preset_items').select('*', { count: 'exact', head: true }).eq('box_template_id', boxId),
+  ])
+
+  if (box && currentCount !== null && currentCount >= box.item_count) {
+    return { error: `El box ya tiene el máximo de ${box.item_count} producto${box.item_count !== 1 ? 's' : ''}` }
+  }
 
   const { data: last } = await admin
     .from('box_preset_items')

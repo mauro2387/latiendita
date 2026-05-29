@@ -109,6 +109,7 @@ export default async function EditBoxPage({
       {box.is_preset && (
         <BoxPresetProducts
           boxId={id}
+          itemCount={box.item_count}
           allProducts={allForPreset}
           presetItems={presetItems}
           exclusiveProducts={exclusiveProducts ?? []}

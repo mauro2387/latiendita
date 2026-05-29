@@ -15,6 +15,7 @@ interface Box {
   item_count: number;
   discount_type: "none" | "percentage" | "fixed";
   discount_value: number;
+  preset_price: number | null;
   display_order: number;
   is_active: boolean;
   is_preset?: boolean;
@@ -147,7 +148,7 @@ export default function BoxForm({ box, products = [], initiallyExcludedIds = [] 
           </div>
 
           <div className="bg-white rounded-2xl border border-[#ebcda8]/50 shadow-sm p-6 space-y-5">
-            <h3 className="font-serif text-base text-[#0c1014]">Cantidad y descuento</h3>
+            <h3 className="font-serif text-base text-[#0c1014]">Cantidad y precio</h3>
 
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -163,7 +164,9 @@ export default function BoxForm({ box, products = [], initiallyExcludedIds = [] 
                   placeholder="3"
                 />
                 <p className="mt-1.5 font-sans text-xs text-[#a79f99]">
-                  Cantidad total de productos que el cliente puede elegir.
+                  {isPreset
+                    ? "Cantidad máxima de productos en el box."
+                    : "Cantidad total de productos que el cliente puede elegir."}
                 </p>
               </div>
               <div>
@@ -180,42 +183,65 @@ export default function BoxForm({ box, products = [], initiallyExcludedIds = [] 
               </div>
             </div>
 
-            <div>
-              <label className={labelClass}>Tipo de descuento</label>
-              <select
-                name="discount_type"
-                value={discountType}
-                onChange={(e) =>
-                  setDiscountType(e.target.value as "none" | "percentage" | "fixed")
-                }
-                className={inputClass}
-              >
-                <option value="none">Sin descuento</option>
-                <option value="percentage">Porcentaje (%)</option>
-                <option value="fixed">Monto fijo ($)</option>
-              </select>
-            </div>
-
-            {discountType !== "none" && (
+            {isPreset ? (
               <div>
-                <label className={labelClass}>
-                  Valor del descuento {discountType === "percentage" ? "(%)" : "($ UYU)"}
-                </label>
+                <label className={labelClass}>Precio fijo del box ($ UYU)</label>
                 <div className="relative">
-                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#a79f99]">
-                    {discountType === "percentage" ? "%" : "$"}
-                  </span>
+                  <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#a79f99]">$</span>
                   <input
                     type="number"
-                    name="discount_value"
-                    min="0.01"
-                    step="0.01"
-                    defaultValue={box?.discount_value ?? ""}
+                    name="preset_price"
+                    min="0"
+                    step="1"
+                    defaultValue={box?.preset_price ?? ""}
                     className={`${inputClass} pl-8`}
-                    placeholder={discountType === "percentage" ? "10" : "200"}
+                    placeholder="Ej: 2500 (dejá vacío para sumar precios)"
                   />
                 </div>
+                <p className="mt-1.5 font-sans text-xs text-[#a79f99]">
+                  Si lo completás, este será el precio total del box. Si lo dejás vacío, se calcula sumando los precios de los productos.
+                </p>
               </div>
+            ) : (
+              <>
+                <div>
+                  <label className={labelClass}>Tipo de descuento</label>
+                  <select
+                    name="discount_type"
+                    value={discountType}
+                    onChange={(e) =>
+                      setDiscountType(e.target.value as "none" | "percentage" | "fixed")
+                    }
+                    className={inputClass}
+                  >
+                    <option value="none">Sin descuento</option>
+                    <option value="percentage">Porcentaje (%)</option>
+                    <option value="fixed">Monto fijo ($)</option>
+                  </select>
+                </div>
+
+                {discountType !== "none" && (
+                  <div>
+                    <label className={labelClass}>
+                      Valor del descuento {discountType === "percentage" ? "(%)" : "($ UYU)"}
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-[#a79f99]">
+                        {discountType === "percentage" ? "%" : "$"}
+                      </span>
+                      <input
+                        type="number"
+                        name="discount_value"
+                        min="0.01"
+                        step="0.01"
+                        defaultValue={box?.discount_value ?? ""}
+                        className={`${inputClass} pl-8`}
+                        placeholder={discountType === "percentage" ? "10" : "200"}
+                      />
+                    </div>
+                  </div>
+                )}
+              </>
             )}
 
             <div className="flex items-center gap-3 pt-2">

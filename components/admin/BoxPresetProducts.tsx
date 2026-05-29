@@ -39,6 +39,7 @@ interface ExclusiveProduct {
 
 interface BoxPresetProductsProps {
   boxId: string;
+  itemCount: number;
   allProducts: Product[];
   presetItems: PresetItem[];
   exclusiveProducts: ExclusiveProduct[];
@@ -46,6 +47,7 @@ interface BoxPresetProductsProps {
 
 export default function BoxPresetProducts({
   boxId,
+  itemCount,
   allProducts,
   presetItems,
   exclusiveProducts,
@@ -53,6 +55,9 @@ export default function BoxPresetProducts({
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [searchQuery, setSearchQuery] = useState("");
+
+  const totalProductCount = presetItems.length;
+  const atCapacity = totalProductCount >= itemCount;
 
   const addedProductIds = useMemo(
     () => new Set(presetItems.map((item) => item.product_id)),
@@ -126,12 +131,19 @@ export default function BoxPresetProducts({
         <div className="grid lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#ebcda8]/30">
           {/* Left: current items */}
           <div>
-            <div className="p-4 border-b border-[#ebcda8]/30 bg-[#faf8f5]">
+            <div className="p-4 border-b border-[#ebcda8]/30 bg-[#faf8f5] flex items-center justify-between gap-2">
               <p className="font-sans text-xs uppercase tracking-widest text-[#a79f99]">
-                Contenido actual ·{" "}
-                <span className="text-[#0c1014]">{sortedItems.length}</span>{" "}
-                producto{sortedItems.length !== 1 ? "s" : ""}
+                Contenido actual
               </p>
+              <span
+                className={`font-sans text-xs px-2.5 py-1 rounded-full tabular-nums ${
+                  atCapacity
+                    ? "bg-[#ee9c60]/15 text-[#ee9c60] font-medium"
+                    : "bg-[#faf8f5] text-[#a79f99] border border-[#ebcda8]"
+                }`}
+              >
+                {totalProductCount}/{itemCount} producto{itemCount !== 1 ? "s" : ""}
+              </span>
             </div>
 
             {sortedItems.length === 0 ? (
@@ -222,12 +234,22 @@ export default function BoxPresetProducts({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar producto para agregar..."
-                  className="w-full bg-white border border-[#ebcda8] rounded-lg pl-9 pr-3 py-2 font-sans text-sm text-[#0c1014] focus:outline-none focus:border-[#ee9c60] focus:ring-2 focus:ring-[#ee9c60]/10 transition-all placeholder:text-[#c4bdb8]"
+                  disabled={atCapacity}
+                  className="w-full bg-white border border-[#ebcda8] rounded-lg pl-9 pr-3 py-2 font-sans text-sm text-[#0c1014] focus:outline-none focus:border-[#ee9c60] focus:ring-2 focus:ring-[#ee9c60]/10 transition-all placeholder:text-[#c4bdb8] disabled:bg-[#faf8f5] disabled:cursor-not-allowed"
                 />
               </div>
             </div>
 
-            {availableProducts.length === 0 ? (
+            {atCapacity ? (
+              <div className="p-10 text-center">
+                <p className="font-sans text-sm text-[#ee9c60] font-medium">
+                  Box completo ({itemCount}/{itemCount})
+                </p>
+                <p className="font-sans text-xs text-[#a79f99] mt-1">
+                  Eliminá un producto del box para poder agregar otro.
+                </p>
+              </div>
+            ) : availableProducts.length === 0 ? (
               <div className="p-10 text-center">
                 <p className="font-sans text-sm text-[#a79f99]">
                   {searchQuery
@@ -242,7 +264,7 @@ export default function BoxPresetProducts({
                     key={product.id}
                     type="button"
                     onClick={() => handleAdd(product.id)}
-                    disabled={pending}
+                    disabled={pending || atCapacity}
                     className="w-full flex items-center gap-3 p-3 hover:bg-[#faf8f5] transition-colors disabled:opacity-60 text-left"
                   >
                     <div className="relative w-10 h-12 rounded-lg overflow-hidden bg-[#fceee5] flex-shrink-0">

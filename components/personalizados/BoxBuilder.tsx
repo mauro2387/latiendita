@@ -66,6 +66,7 @@ interface Box {
   item_count: number;
   discount_type: "none" | "percentage" | "fixed";
   discount_value: number;
+  preset_price?: number | null;
   purchase_mode?: "cart" | "whatsapp" | null;
 }
 
@@ -149,14 +150,19 @@ export default function BoxBuilder({ box, products, categories, whatsappNumber }
     return sum + (base + extra) * it.quantity;
   }, 0);
 
-  const discountAmount =
-    box.discount_type === "percentage"
-      ? Math.round((subtotal * box.discount_value) / 100)
-      : box.discount_type === "fixed"
-      ? Math.min(box.discount_value, subtotal)
-      : 0;
+  const hasFixedPrice = box.preset_price != null && box.preset_price > 0;
 
-  const total = Math.max(0, subtotal - discountAmount);
+  const discountAmount = hasFixedPrice
+    ? 0
+    : box.discount_type === "percentage"
+    ? Math.round((subtotal * box.discount_value) / 100)
+    : box.discount_type === "fixed"
+    ? Math.min(box.discount_value, subtotal)
+    : 0;
+
+  const total = hasFixedPrice
+    ? box.preset_price!
+    : Math.max(0, subtotal - discountAmount);
 
   const filteredProducts = useMemo(() => {
     const q = query.trim().toLowerCase();
