@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\" -Force)",
+      "Bash(Select-Object Name, FullName, PSIsContainer)",
+      "Bash(Format-Table -AutoSize)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path $basePath -Recurse -Force -ErrorAction SilentlyContinue | Where-Object { $_.PSIsContainer -eq $false } | Select-Object FullName | Sort-Object FullName | ForEach-Object { $_.FullName -replace [regex]::Escape\\($basePath\\), '' })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path $basePath\\\\app -Recurse -Force -ErrorAction SilentlyContinue | Select-Object FullName | Sort-Object FullName)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path $basePath\\\\components -Recurse -Force -ErrorAction SilentlyContinue | Select-Object FullName | Sort-Object FullName)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path $basePath\\\\hooks -Recurse -Force -ErrorAction SilentlyContinue | Select-Object FullName | Sort-Object FullName)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; $dirs = @\\(\"app\", \"components\", \"hooks\", \"public\", \"scripts\"\\); foreach \\($dir in $dirs\\) { $fullPath = Join-Path $basePath $dir; $exists = Test-Path $fullPath; $count = if \\($exists\\) { @\\(Get-ChildItem -Path $fullPath -Recurse -Force -ErrorAction SilentlyContinue\\).Count } else { 0 }; Write-Host \"Dir: $dir | Exists: $exists | Item Count: $count\" })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Write-Host \"=== APP DIRECTORY ===\" ; Get-ChildItem -Path \"$basePath\\\\app\" -Force -ErrorAction SilentlyContinue | Select-Object Name, PSIsContainer)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Write-Host \"=== COMPONENTS DIRECTORY ===\" ; Get-ChildItem -Path \"$basePath\\\\components\" -Force -ErrorAction SilentlyContinue | Select-Object Name, PSIsContainer)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Write-Host \"=== HOOKS DIRECTORY ===\" ; Get-ChildItem -Path \"$basePath\\\\hooks\" -Force -ErrorAction SilentlyContinue | Select-Object Name, PSIsContainer)",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; $appPath = Join-Path $basePath \"app\"; if \\(Test-Path $appPath\\) { Get-ChildItem -Path $appPath -Recurse -Force | Where-Object { -not $_.PSIsContainer } | Select-Object @{n='Path';e={$_.FullName -replace [regex]::Escape\\($basePath\\), '' }} } else { Write-Host \"Path does not exist\" })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path \"$basePath\\\\app\" -Recurse -Force | Where-Object { -not $_.PSIsContainer } | ForEach-Object { $_.FullName.Replace\\($basePath, ''\\) })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path \"$basePath\\\\hooks\" -Recurse -Force | Where-Object { -not $_.PSIsContainer } | ForEach-Object { $_.FullName.Replace\\($basePath, ''\\) })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path \"$basePath\\\\public\" -Recurse -Force | Where-Object { -not $_.PSIsContainer } | ForEach-Object { $_.FullName.Replace\\($basePath, ''\\) })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path \"$basePath\\\\scripts\" -Recurse -Force | Where-Object { -not $_.PSIsContainer } | ForEach-Object { $_.FullName.Replace\\($basePath, ''\\) })",
+      "PowerShell($basePath = \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\"; Get-ChildItem -Path \"$basePath\\\\components\\\\home\" -Force | Select-Object Name)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\node_modules\\\\next\\\\dist\\\\docs\" -Recurse -File)",
+      "Bash(Select-Object FullName)",
+      "Bash(mkdir -p \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\app\\\\admin\\\\productos\\\\nuevo\" \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\app\\\\admin\\\\productos\\\\[id]\" \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\app\\\\admin\\\\pedidos\\\\[id]\" \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\components\\\\admin\" && echo \"ok\")",
+      "Bash(npx tsc *)",
+      "Bash(npm run *)",
+      "Bash(Select-Object Name, FullName)",
+      "Bash(Format-Table)",
+      "Bash(xargs grep -l \"coupon\\\\|discount\\\\|promo\")",
+      "Bash(xargs grep -l \"interface\\\\|type\")",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\" -Recurse -Directory)",
+      "Bash(Select-Object -ExpandProperty FullName)",
+      "Bash(Sort-Object)",
+      "Bash(xargs grep -l \"addToCart\")",
+      "Bash(xargs grep -l \"variant\\\\|Variant\")",
+      "Bash(Select-Object Name, Mode)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\" -Recurse -Force)",
+      "Bash(Remove-Item -Recurse -Force \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\\\\.next\" -ErrorAction SilentlyContinue)",
+      "Bash(Write-Output \"Cache limpiado\")",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\mauro\\\\OneDrive\\\\Desktop\\\\Trabajo pulsar\\\\webs pulsar clientes\\\\la tiendita\" -Recurse -Include \"page.tsx\", \"BoxBuilder.tsx\")",
+      "Bash(vercel --prod)"
+    ],
+    "additionalDirectories": [
+      "c:\\Users\\mauro\\OneDrive\\Desktop\\Trabajo pulsar\\webs pulsar clientes\\la tiendita\\app\\admin\\productos"
+    ]
+  }
+}
